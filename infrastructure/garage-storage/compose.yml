@@ -1,0 +1,37 @@
+services:
+  garage:
+    image: dxflrs/garage:v2.6.0
+
+    container_name: garage
+    cpus: 1
+    mem_limit: 2g
+
+    restart: unless-stopped
+
+    command:
+      - /garage
+      - server
+      - --single-node
+      - --default-bucket
+
+    ports:
+      - "3900:3900"
+      - "3903:3903"
+
+    environment:
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY}
+      GARAGE_DEFAULT_BUCKET: ${GARAGE_DEFAULT_BUCKET}
+
+    volumes:
+      - ./config/garage.toml:/etc/garage.toml:ro
+      - ./meta:/var/lib/garage/meta
+      - ./data:/var/lib/garage/data
+      
+    networks:
+      - data-platform  
+
+networks:
+  data-platform:
+    name: data-platform
+    driver: bridge

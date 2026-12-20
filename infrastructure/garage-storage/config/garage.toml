@@ -1,0 +1,25 @@
+# Storage directories
+metadata_dir = "/var/lib/garage/meta"
+data_dir = "/var/lib/garage/data"
+
+# Database engine
+db_engine = "sqlite"
+
+# Single-node configuration
+replication_factor = 1
+
+# Internal communication
+rpc_bind_addr = "[::]:3901"
+rpc_public_addr = "127.0.0.1:3901"
+rpc_secret = "a7f3c91e2b8d4a6f0c5e9b1d3f7a2c8e6d4b0f9a1c5e7d3b8f2a6c0e4d9b1a5f"
+
+# S3 API
+[s3_api]
+s3_region = "garage"
+api_bind_addr = "[::]:3900"
+
+# Administration
+[admin]
+api_bind_addr = "[::]:3903"
+admin_token = "my_custom_admin_token_123456"
+metrics_token = "my_custom_metrics_token_123456"
