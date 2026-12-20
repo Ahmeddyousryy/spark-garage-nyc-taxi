@@ -261,9 +261,3 @@ The general workflow is:
 7. Compare the benchmark results across configurations.
 
 The Docker Compose configurations and project scripts are provided in the repository.
-
-## Acknowledgements
-
-Developed as part of the **Large-Scale Data Management** course, Academic Year 2026–2027, at **Sapienza University of Rome**.
-
-**Course Professor:** Antonella Poggi
