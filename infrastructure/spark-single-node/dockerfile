@@ -1,0 +1,44 @@
+
+FROM apache/spark:4.2.0
+
+USER root
+
+# Python dependencies
+RUN pip install --no-cache-dir boto3 requests
+
+# Install Maven
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends maven && \
+    rm -rf /var/lib/apt/lists/*
+
+# Create a temporary Maven project
+WORKDIR /tmp/hadoop-dependencies
+
+RUN printf '%s\n' \
+    '<project xmlns="http://maven.apache.org/POM/4.0.0"' \
+    ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' \
+    ' xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">' \
+    '<modelVersion>4.0.0</modelVersion>' \
+    '<groupId>local.spark</groupId>' \
+    '<artifactId>hadoop-dependencies</artifactId>' \
+    '<version>1.0</version>' \
+    '<dependencies>' \
+    '<dependency>' \
+    '<groupId>org.apache.hadoop</groupId>' \
+    '<artifactId>hadoop-aws</artifactId>' \
+    '<version>3.5.0</version>' \
+    '</dependency>' \
+    '</dependencies>' \
+    '</project>' > pom.xml
+
+# Resolve and copy all runtime dependencies
+RUN mkdir -p /opt/spark/extra-jars && \
+    mvn dependency:copy-dependencies \
+    -DoutputDirectory=/opt/spark/extra-jars \
+    -DincludeScope=runtime
+
+RUN chown -R spark:spark /opt/spark/extra-jars
+
+WORKDIR /opt/spark
+
+USER spark

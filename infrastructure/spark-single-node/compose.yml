@@ -1,0 +1,27 @@
+services:
+  spark-single:
+    build:
+      context: .
+      dockerfile: dockerfile
+
+    container_name: spark-single-node
+
+    cpus: 3
+    mem_limit: 3g
+
+    volumes:
+      - ../../:/opt/spark/work-dir/hands-on
+      - ./spark-events:/opt/spark-events
+  
+
+    working_dir: /opt/spark/work-dir
+
+    command: tail -f /dev/null
+
+    networks:
+      - data-platform
+
+networks:
+  data-platform:
+    external: true
+    name: data-platform
